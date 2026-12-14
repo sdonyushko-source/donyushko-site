@@ -1,0 +1,22 @@
+@font-face{font-family:DMSans;src:url(fonts/DMSans.ttf);font-weight:100 1000;font-display:swap}
+@font-face{font-family:SpaceGrotesk;src:url(fonts/SpaceGrotesk.ttf);font-weight:300 700;font-display:swap}
+.reconnect{--display:DMSans,Arial,sans-serif;--body:DMSans,Arial,sans-serif;--weight:700;--tracking:-.01em}
+.padel{--display:SpaceGrotesk,Arial,sans-serif;--body:SpaceGrotesk,Arial,sans-serif;--weight:500;--tracking:-.045em}
+:is(.reconnect,.padel) body{font-family:var(--body);font-synthesis:none}
+:is(.reconnect,.padel) :is(h1,h2,h3,.banner,.figures b){font-family:var(--display);font-weight:var(--weight);letter-spacing:var(--tracking);line-height:1.04;text-transform:none}
+:is(.reconnect,.padel) .hero h1{font-size:min(10vw,14svh);line-height:1}
+:is(.reconnect,.padel) h2{font-size:clamp(34px,4.7vw,86px)}
+:is(.reconnect,.padel) .court-cover h1{font-size:min(6vw,10svh)}
+:is(.reconnect,.padel) :is(.access,.place,.portrait,.status,.courtGroups h3 span,.atlasGroup h3 span){font-family:var(--body)}
+.padel :is(.label,.access,.count,.tag){font-family:SpaceGrotesk,Arial,sans-serif;font-weight:500}
+.padel .hero h1{line-height:.98}
+@media(max-width:760px){
+ :is(.reconnect,.padel) .hero h1{font-size:min(16vw,10svh)}
+ :is(.reconnect,.padel) .court-cover h1{font-size:min(10vw,6.6svh)}
+ :is(.reconnect,.padel) h2{font-size:9vw}
+ :is(.reconnect,.padel) .regionHero h2{font-size:13vw}
+ :is(.reconnect,.padel) :is(.selectedCourts,#explore,.nearby,.world)>.row h2{font-size:7vw}
+ :is(.reconnect,.padel) .brand{font-size:clamp(15px,4.6vw,21px)}
+ :is(.reconnect,.padel) header .cta{font-size:clamp(10px,2.85vw,13px);padding-inline:10px;gap:4px}
+ :is(.reconnect,.padel) .identity h2{font-size:30px}
+}

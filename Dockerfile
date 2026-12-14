@@ -61,4 +61,7 @@ COPY jobsfordasha/ /var/www/html/jobsfordasha/
 # Private crypto forecast log (noindex, no password): reachable only by direct link, not linked from the portfolio.
 COPY crypto/ /var/www/html/crypto/
 
+# Tennis Map prototype, accessible by direct link only.
+COPY tennis/ /var/www/html/tennis/
+
 EXPOSE 80

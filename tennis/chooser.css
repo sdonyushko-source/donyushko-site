@@ -1,0 +1,36 @@
+@font-face{font-family:Anton;src:url(Anton.ttf)}
+@font-face{font-family:Cormorant;src:url(fonts/7b89a4fd5e90ede0-s.p.woff2);font-weight:300 600}
+*{box-sizing:border-box}
+body{margin:0;color:#152e24;background:#f8f6ec;font:16px Arial,sans-serif}
+main{min-height:100svh;display:grid;grid-template-columns:45% 1fr}
+header{background:linear-gradient(#071c1666,transparent 45%,#071c16aa),url(cover.jpg) center/cover;color:#f8f6ec;display:flex;flex-direction:column;justify-content:space-between;padding:4vw;position:sticky;top:0;height:100svh}
+.brand{display:flex;align-items:center;font-size:clamp(22px,2.3vw,40px);font-weight:700;letter-spacing:-.065em;gap:8px}
+svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{color:#e0f675;width:1.3em;transform:rotate(-13deg);stroke-width:2.6}
+h1{font:400 7.3vw/.99 Anton,sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:0}
+h1 span{color:#e0f675}
+section{padding:5vw 6vw;align-self:center}
+.intro,small{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:bold}
+.intro{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px}
+.intro span{background:#e0f675;padding:7px 12px;border-radius:20px}
+a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;padding:clamp(18px,2vw,42px) 0;color:inherit;text-decoration:none;border-top:1px solid #152e243d;touch-action:manipulation}
+a:last-child{border-bottom:1px solid #152e243d}
+small{color:#536659}
+a svg{width:44px;height:44px;border:1px solid #152e2440;border-radius:50%;padding:11px;grid-area:1/2/3/3}
+a:focus-visible svg,a:active svg{background:#e0f675}
+@media(hover:hover) and (pointer:fine){a:hover svg{background:#e0f675;border-color:transparent}}
+b{font:400 3.2vw/1.05 Anton,sans-serif;letter-spacing:-.023em}
+.anton b{text-transform:uppercase}
+.classic b{font:400 3.5vw/1.05 Cormorant,Georgia,serif;letter-spacing:.01em}
+.reconnect b,.padel b{font:var(--weight) 3.4vw/1.05 var(--display);letter-spacing:var(--tracking)}
+@media(max-width:820px){
+ main{display:block}
+ header{height:clamp(165px,27svh,300px);position:relative;padding:22px 5vw;background-position:center 55%}
+ h1{font-size:clamp(32px,9vw,66px)}
+ section{padding:24px 5vw calc(28px + env(safe-area-inset-bottom))}
+ small{font-size:10px;letter-spacing:.07em}
+ .intro{padding-bottom:14px}
+ a{padding:clamp(14px,2svh,22px) 0;gap:7px}
+ a svg{width:38px;height:38px;padding:9px}
+ b,.classic b,.reconnect b,.padel b{font-size:clamp(26px,7.6vw,46px)}
+}
