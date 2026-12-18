@@ -1,0 +1,108 @@
+:root{--lime:#e4e6d6;--radius-card:2px;--radius-small:2px;--radius-dialog:8px;--radius-pill:3px}
+body{font-family:var(--body);font-weight:400}
+svg,nav .current svg{stroke-width:1.35}
+h1,h2,.banner,.brand,.figures b,h3{font-family:var(--title);font-weight:var(--weight-title,400);letter-spacing:-.018em;line-height:1.07}
+h1,h2,.banner{text-transform:var(--case,none);text-wrap:balance}
+h2,.banner{font-size:clamp(32px,4.1vw,80px)}
+h3{font-size:clamp(22px,2vw,38px)}
+.brand{font-size:clamp(23px,2.1vw,36px);letter-spacing:.01em}
+.brand svg,.worldLink i{display:none}
+.cta,.pill,.text,.back,header div a,.foot a{font-weight:500;letter-spacing:.015em}
+.cta,.free,.unlocked,.playedToggle,.viewMode button[aria-pressed=true]{background:var(--sage);color:white}
+.cta{font-size:14px;height:50px}
+.front header .cta,.hero .cta{color:white;border:1px solid #fff9;background:#20261729;backdrop-filter:none}
+.hero .cta{border-width:0 0 1px;padding:0 0 4px;gap:15px;height:44px;background:transparent;border-radius:0}
+.label,.tag,.count,.access{font:500 10px/1.35 var(--body);letter-spacing:.15em}
+.heart,.pin,.close,.filterTrigger,.mapNumber{border-radius:50%}
+.hero{justify-content:center;text-align:center;align-items:center;padding-block:90px}
+.hero:after{background:linear-gradient(#191b16a3,#191b1645 30%,#14161066 59%,#12160c80)}
+.hero .worldLink{margin:auto;letter-spacing:.2em;font-size:10px;font-weight:500}
+.hero h1{font-size:min(13vw,11svh,118px);line-height:1;margin:18px 0 28px}
+.court-cover h1{font-size:min(8.7vw,9svh,92px);line-height:1.04}
+.court-cover.lockedCover h1{font-size:min(8.6vw,7svh,82px)}
+.guideGate,.book,.playedPanel.stamped{background:var(--sage);color:white}
+.guideGate .cta,.europeBlock .cta,.mapGate .cta{background:var(--paper);color:var(--ink)}
+.guideGate h3{font-size:clamp(30px,3vw,54px)}
+nav .current,.text{color:#465a40}
+nav a{opacity:.78}
+.foot,.front header{border-color:#ffffff52}
+.foot a{font-size:14px}
+.aman .hero{align-items:flex-end;padding-bottom:max(122px,18svh)}
+.aman .hero h1{line-height:.96;font-size:min(14vw,12svh,132px)}
+.aman .wrap{padding-block:clamp(44px,6vw,115px)}
+.aman .court-cover:not(.lockedCover)>div:nth-last-child(2){text-align:center}
+.aman .court-cover .label{justify-content:center}
+.riviera{--radius-pill:24px;--radius-card:0px}
+.riviera .brand{text-transform:uppercase;letter-spacing:.045em;font-size:clamp(16px,1.5vw,25px)}
+.riviera .hero{align-items:flex-start;padding-top:max(112px,20svh)}
+.riviera .hero h1{font-size:min(10.3vw,10svh,112px);letter-spacing:-.035em;line-height:.98}
+.riviera .hero:after{background:linear-gradient(#181e16a6,#191f1475 43%,#191e1011 73%,#171c1380)}
+.riviera .hero .cta{border-width:1px;border-radius:30px;padding:0 22px;font-size:12px;letter-spacing:.09em}
+.riviera .selectedCourts,.riviera .worldHome,.riviera .guideGate{background:var(--sage);color:white}
+.riviera .selectedCourts .text,.riviera .worldHome .text{color:inherit}
+.riviera .selectedCourts .free{color:var(--ink);background:var(--paper)}
+.riviera .selectedCourts .pic{aspect-ratio:4/5}
+.riviera .court-cover:not(.lockedCover){justify-content:space-between;text-align:center;padding-bottom:24svh}
+.riviera .court-cover:not(.lockedCover) .label{justify-content:center}
+.riviera .court-cover h1{font-size:min(7vw,7svh,78px)}
+.modern{--radius-card:5px;--radius-pill:5px}
+.modern .hero{background:var(--sage);justify-content:flex-start;align-items:flex-end;text-align:left;padding-bottom:125px}
+.modern .hero .bg,.modern .hero:after{left:36%;width:64%;height:100%}
+.modern .hero:after{background:linear-gradient(#121a1070,transparent 35%,#141b1099)}
+.modern .worldLink{margin:0}
+.modern .hero h1{font-size:min(8.5vw,11svh,123px);letter-spacing:-.055em}
+.modern .hero .cta{padding:0 20px;background:var(--paper);color:var(--ink);border:0}
+.modern .brand,.modern h3,.modern .banner{font-family:var(--body);font-weight:500;letter-spacing:-.035em}
+.modern h3{font-size:clamp(18px,1.65vw,31px)}
+.modern .selectedCourts .pic{aspect-ratio:1.12}
+.modern .guideGate{background:var(--paper);color:var(--ink)}
+.modern .guideGate .cta{background:var(--sage);color:white}
+@media(min-width:1000px){
+ .aman .brand,.riviera .brand{position:absolute;left:50%;transform:translateX(-50%)}
+ .aman header div,.riviera header div{position:static;transform:none;gap:24px}
+}
+@media(max-width:850px){
+ .modern .hero .bg,.modern .hero:after{inset:0 0 auto;width:100%;height:57%}
+ .modern .hero{padding-bottom:90px}
+ .modern .hero h1{font-size:min(11vw,5.7svh);margin:7px 0 16px}
+ .modern .hero .cta{height:42px}
+ .modern .hero .worldLink{font-size:9px}
+ .modern .hero:after{background:linear-gradient(#151d16a1,transparent 55%,#161e1594)}
+ .selectedCourts>.row h2,#explore>.row h2,.world .row h2{font-size:7vw}
+ .riviera .selectedCourts>.row h2,.riviera #explore>.row h2,.riviera .world .row h2{font-size:5.75vw}
+ .riviera .brand{font-size:4vw}
+ .brand{font-size:5.65vw}
+ header .cta,.front header .cta{font-size:11px;padding-inline:10px}
+ .riviera .court-cover:not(.lockedCover){padding-bottom:18svh}
+ .court-cover .label{letter-spacing:.08em}
+ .court-cover.lockedCover h1{font-size:min(8vw,6svh)}
+ .riviera .court-cover.lockedCover h1{font-size:min(6.7vw,5.5svh)}
+ .modern h2{font-size:7vw}
+}
+@media(hover:hover) and (pointer:fine){.cta:hover,.hero .cta:hover{background:var(--ink);color:white}}
+@media(max-width:850px){
+ .modern .hero .bg,.modern .hero:after{height:min(57%,calc(100% - 205px - 12svh))}
+ .modern .hero .worldLink{text-shadow:none}
+}
+
+/* Aman — sage gallery captions and destination spreads */
+.aman .hero>.foot,.aman .court-cover>.foot{
+ inset:auto 0 0;
+ padding:0 var(--pad);
+ min-height:clamp(60px,8svh,82px);
+ background:var(--sage);
+ color:white;
+ border:0;
+}
+.aman .foot a{min-height:44px;font-weight:400}
+.aman .foot .count b:after,.aman .foot .dots .lit{background:var(--paper)}
+.aman .hero{padding-bottom:max(132px,19svh)}
+.aman .front header .cta{background:var(--sage);border-color:transparent;color:white}
+.aman .worldHome,.aman .worldCover{background:var(--sage);color:white}
+.aman .worldHome .text{color:white;font-weight:400}
+.aman .worldHome .row{padding-bottom:18px;border-bottom:1px solid #f4eee264}
+.aman .world .destinations span{font-family:var(--title);font-weight:400;letter-spacing:0;font-size:clamp(22px,2.4vw,48px)}
+.aman .destinations a:first-child .status{background:var(--sage);color:white}
+@media(hover:hover) and (pointer:fine){
+ .aman .front header .cta:hover{background:var(--paper);color:var(--ink)}
+}

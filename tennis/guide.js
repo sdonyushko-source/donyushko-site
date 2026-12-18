@@ -285,8 +285,8 @@ function visit(i){
  <section class="playedPanel ${played?'stamped':''}" aria-label="Tennis passport">
  <div class="passportCopy">
  <div class="label">Tennis passport</div>
- <h3 aria-live="polite">${played?'Court added':'Played here?'}</h3>
- ${played?`<div class="playedActions"><button onclick="review(${i})">${r?'Edit review · '+r.stars+'/5':'Rate this court'} ${icon('up')}</button><button onclick="toggle(${i},'played')">Undo</button></div>`:`<button class="playedToggle" onclick="toggle(${i},'played')">Mark as played ${icon('arrow')}</button>`}
+ <h3 aria-live="polite">${played?'Court added':travelEdition?'Visited this court?':'Played here?'}</h3>
+ ${played?`<div class="playedActions"><button onclick="review(${i})">${r?'Edit review · '+r.stars+'/5':'Rate this court'} ${icon('up')}</button><button onclick="toggle(${i},'played')">Undo</button></div>`:`<button class="playedToggle" onclick="toggle(${i},'played')">${travelEdition?'Mark as visited':'Mark as played'} ${icon('arrow')}</button>`}
  </div>
  <svg class="passportStamp" viewBox="0 0 124 124" aria-hidden="true">
  <defs><path id="stampCity" d="M17 62a45 45 0 0 1 90 0"/><path id="stampCountry" d="M9 62a53 53 0 0 0 106 0"/></defs>

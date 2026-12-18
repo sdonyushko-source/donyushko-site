@@ -1,0 +1,10 @@
+@font-face{font-family:Caslon;src:url(fonts/LibreCaslonDisplay.ttf);font-display:swap}
+@font-face{font-family:DM;src:url(fonts/DMSans.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/Manrope.ttf);font-weight:200 800;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/InstrumentSans.ttf);font-weight:400 700;font-display:swap}
+@font-face{font-family:Bodoni;src:url(fonts/BodoniModa.ttf);font-weight:400 900;font-display:swap}
+@font-face{font-family:Riviera;src:url(fonts/7b89a4fd5e90ede0-s.p.woff2);font-weight:300 700;font-display:swap}
+:root{--sage:#65785a;--paper:#f4eee2;--ink:#32352b}
+.aman{--title:Caslon,Georgia,serif;--body:DM,Arial,sans-serif}
+.riviera{--title:Riviera,Georgia,serif;--body:Manrope,Arial,sans-serif;--case:uppercase;--weight-title:500}
+.modern{--title:Bodoni,Georgia,serif;--body:Instrument,Arial,sans-serif}

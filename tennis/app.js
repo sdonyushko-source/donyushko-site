@@ -23,6 +23,7 @@ const collections=[
 ]
 const icons={profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',ball:'<circle cx="12" cy="12" r="10"/><path d="M4 6q12 4 14-2M6 20q0-9 14-2"/>',arrow:'<path d="M3 12h18m-8-8 8 8-8 8"/>',up:'<path d="M5 19 19 5M5 5h14v14"/>',heart:'<path d="M12 21 3.8 13A5.7 5.7 0 0 1 12 5a5.7 5.7 0 0 1 8.2 8Z"/>',map:'<path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/>',discover:'<circle cx="12" cy="12" r="10"/><path d="m16 7-2 7-6 3 2-7Z"/>',passport:'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="4"/><path d="M8 10h8m-7 7h6"/>',pin:'<path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/>',close:'<path d="M5 5l14 14M19 5 5 19"/>'}
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>'
+const travelEdition=document.documentElement.matches('.aman,.riviera,.modern')
 const logo='<a class="brand" href="#discover"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><path d="M3 14Q23 19 26 3M14 37Q17 21 37 26"/></svg>The Tennis Map</a>'
 const signedIn=()=>localStorage.rivieraSession!=='guest'
 function profile(){
@@ -140,8 +141,8 @@ function selectedCourts(expanded=false){
  <div><h3>Premium <span>${premium.length}</span></h3>${grid(premium.slice(0,2))}</div>
  </div>`}</section>`
 }
-function home(ids){return `<section class="hero"><img class="bg slide${slide}" src="${photos[slide]}.jpg" alt=""><div class="copy"><a class="label worldLink" href="#map"><i></i>Europe live · 5 regions coming soon</a>
-<h1><strong>The world</strong> <strong>is your</strong> <strong>court<span>.</span></strong></h1>
+function home(ids){return `<section class="hero"><img class="bg slide${slide}" src="${photos[slide]}.jpg" alt=""><div class="copy"><a class="label worldLink" href="#map"><i></i>${travelEdition?'Europe · The first collection':'Europe live · 5 regions coming soon'}</a>
+<h1>${travelEdition?'<strong>The world</strong> <strong>is your court</strong>':'<strong>The world</strong> <strong>is your</strong> <strong>court<span>.</span></strong>'}</h1>
 <button class="cta" onclick="document.getElementById('explore').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">Explore courts ${icon('arrow')}</button></div>
 ${slideFooter(slide,photos.length,(slide&&!canView(photos[slide])?'French Riviera':places[slide]),slide?'#court/'+photos[slide]:'#collection/1')}</section>
 ${selectedCourts()}

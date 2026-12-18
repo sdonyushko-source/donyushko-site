@@ -37,7 +37,7 @@ function settings(){
  profileDialog(`<h3>Account settings</h3><p>Demo account · Your profile, reviews and saved courts are stored in this browser.</p>
  <button class="setting" onclick="this.closest('dialog').close();editProfile()">Edit profile ${icon('arrow')}</button>
  <button class="setting" onclick="this.closest('dialog').close();${state.paid?'resetPass()':'purchase()'}">${state.paid?'Reset demo pass':'Europe pass · €9.50'} ${icon('map')}</button>
- <a class="setting" href="./" onclick="this.closest('dialog').close()">Choose typeface ${icon('arrow')}</a>
+ <a class="setting" href="./" onclick="this.closest('dialog').close()">${travelEdition?'Choose edition':'Choose typeface'} ${icon('arrow')}</a>
  <button class="setting" onclick="switchProfile(false)">Sign out ${icon('arrow')}</button>`)
 }
 function resetPass(){
@@ -50,7 +50,7 @@ function profilePage(){
  const options=preferred.filter(i=>!state.played.includes(i))
  const picks=options.length?options:preferred
  const counts={saved:state.saved.length,played:state.played.length,reviews:reviews.length}
- const stats=Object.keys(counts).map(key=>({key,label:key[0].toUpperCase()+key.slice(1),value:counts[key]}))
+ const stats=Object.keys(counts).map(key=>({key,label:travelEdition&&key==='played'?'Visited':key[0].toUpperCase()+key.slice(1),value:counts[key]}))
  let content
  if(tab==='reviews'&&reviews.length)content=reviews.map(i=>{
   const r=state.reviews[i]
@@ -58,12 +58,12 @@ function profilePage(){
  }).join('')
  else if(counts[tab])content=grid([...state[tab]].reverse())
  else{
-  const prompt={saved:'Tap the heart to save a court for your next trip.',played:'Open a court and choose “Mark as played” to add it to your passport.',reviews:'Leave a review on a court page. Only you can see it in this demo.'}
-  content=`<p>${prompt[tab]}</p><h3>${tab==='reviews'&&counts.played?'Courts you’ve played':u.surface?u.surface+' courts for you':'Start with the Riviera'}</h3>${grid((tab==='reviews'&&counts.played?state.played:picks).slice(0,3))}`
+  const prompt={saved:'Tap the heart to save a court for your next trip.',played:travelEdition?'Choose “Mark as visited” on a court page to add it to your passport.':'Open a court and choose “Mark as played” to add it to your passport.',reviews:'Leave a review on a court page. Only you can see it in this demo.'}
+  content=`<p>${prompt[tab]}</p><h3>${tab==='reviews'&&counts.played?(travelEdition?'Courts you’ve visited':'Courts you’ve played'):u.surface?u.surface+' courts for you':'Start with the Riviera'}</h3>${grid((tab==='reviews'&&counts.played?state.played:picks).slice(0,3))}`
  }
  return `<section class="profileWrap">
  <div class="identity"><div class="portrait">${avatar(u.avatar)}</div>
- <div><div class="label">Player profile · Demo</div><h2>${safe(u.name||'My profile')}</h2>
+ <div><div class="label">${travelEdition?'Traveller profile':'Player profile'} · Demo</div><h2>${safe(u.name||'My profile')}</h2>
  <small>${[safe(u.city||''),u.surface&&safe(u.surface)+' courts'].filter(Boolean).join(' · ')||(u.name?'Add your city and favourite surface':'Add your name, city and favourite surface')}</small></div>
  <button class="pill" onclick="editProfile()">${u.name?"Edit profile":"Set up profile"}</button></div>
  <div class="dashboard"><aside>
