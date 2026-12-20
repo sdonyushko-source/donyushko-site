@@ -1,0 +1,53 @@
+@font-face{font-family:Chronicle;src:url(fonts/CormorantItalic.ttf);font-weight:300 700;font-style:italic;font-display:swap}
+.front:has(.hero) header:not(:has(.cta)){justify-content:center}
+.front:has(.hero) header:not(:has(.cta)) .brand{font-size:clamp(18px,4.9vw,26px);letter-spacing:.085em}
+@media(min-width:761px){.front:has(.hero) header:not(:has(.cta)) div{left:var(--pad);transform:none;gap:16px}}
+.hero .copy{width:100%}
+.riviera .hero .cta:not(.exploreAction){background:var(--paper);color:var(--ink);border-color:transparent;letter-spacing:.02em;gap:7px}
+[data-layout="1"] .hero .cta{display:flex;margin:auto}
+[data-layout="1"] .hero .exploreAction{margin-top:8px;border:none;text-decoration:underline;text-underline-offset:5px}
+[data-layout="3"] .hero .copy{position:absolute;inset:0 var(--pad) 96px;width:auto;display:flex;align-items:end;justify-content:center;gap:10px}
+[data-layout="3"] .copy .worldLink,[data-layout="3"] .copy h1{position:absolute;top:max(95px,17svh);left:0;right:0;margin:auto}
+[data-layout="3"] .copy h1{top:calc(max(95px,17svh) + 40px)}
+[data-layout="3"] .copy .cta{background:#121c1470}
+@media(max-width:500px){
+ [data-layout="3"] .hero .cta{padding-inline:10px;font-size:clamp(11px,3.2vw,14px);gap:4px;letter-spacing:0}
+ [data-layout="3"] .hero .cta svg{display:none}
+}
+.hero+.europeBlock{background:var(--sage);text-align:center;color:white;padding-block:42px}
+.hero+.europeBlock .label{justify-content:center;color:white}
+.hero+.europeBlock p{max-width:45ch;margin-inline:auto;line-height:1.55}
+.riviera .court-info{display:block;max-width:1100px;margin:auto;padding-bottom:0}
+.court-info>div:first-child{display:block}
+.court-info .chronicle{border-top:1px solid #65785a66;margin:26px 0 16px;padding-top:22px}
+.chronicle h3{font:italic 500 clamp(29px,4vw,47px)/1.07 Chronicle,serif;letter-spacing:-.02em;text-wrap:balance}
+.chronicle p{font-size:clamp(16px,1.4vw,19px);line-height:1.6;margin:13px 0 0;max-width:68ch}
+.chronicle button{min-height:44px;color:#425737;font-size:15px;text-decoration:underline;text-underline-offset:5px;margin-top:5px}
+.chronicle svg{width:17px;transform:rotate(90deg)}
+.chronicle [aria-expanded=true] svg{transform:rotate(-90deg)}
+.continuation{display:grid;grid-template-rows:1fr}
+.continuation[inert]{grid-template-rows:0fr}
+.continuation>div{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.continuation{transition:grid-template-rows .38s ease}.chronicle svg{transition:transform .32s}}
+.court-info .preview #geo{height:clamp(240px,36svh,410px)}
+.court-info .preview{margin:0;border-radius:8px}
+.court-info>.courtLinks{display:flex;align-items:stretch;margin:22px 0 32px}
+.courtLinks a{flex:1;justify-content:center;flex-direction:column;gap:7px;font-size:clamp(12px,3.4vw,16px);min-height:58px;text-align:center}
+.courtLinks a+a{border-left:1px solid #65785a55}
+.courtLinks svg{width:24px;height:24px;color:#46573f}
+.courtLinks a:hover{color:#46573f;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:761px) and (max-width:999px){
+ .front:has(.hero) header:not(:has(.cta)){justify-content:space-between}
+ .front:has(.hero) header:not(:has(.cta)) div{position:static}
+}
+.riviera .heart{color:var(--ink)}
+.riviera :is(.heart,.close,.filterTrigger){border-radius:var(--radius-card)}
+.riviera .viewMode :is(button),.riviera .viewMode:before{border-radius:calc(var(--radius-card) - 4px)}
+.riviera .court-info + .nearby{border-top:0;padding-top:clamp(48px,6vw,80px)}
+@media(max-width:760px){
+ .profileWrap .library{margin-bottom:0}
+ .library>.source{margin-top:8px;min-height:44px;width:fit-content}
+ .profileWrap .region{margin-top:20px}
+ .profileWrap .region>.row{margin-bottom:10px;min-height:44px}
+ .profileWrap .region .mapGate{margin-top:0}
+}

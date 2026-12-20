@@ -275,14 +275,14 @@ function visit(i){
  const route='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent([name,city,countryOf(i)].join(', '))
  const action=(url,label,hint)=>`<a href="${url}" ${url.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':''}><span>${label}<small>${hint}</small></span>${icon('up')}</a>`
  const hint=contact.startsWith('https:')?'Contact page':contact.split(':')[1]
- return `<p>${g.info||'Check visitor access, court fees and availability with the venue before you go.'}</p>
+ const actions=`<p>${g.info||'Check visitor access, court fees and availability with the venue before you go.'}</p>
  <div class="visitActions">
  ${booking?'<a class="cta" target="_blank" rel="noopener noreferrer" href="'+booking+'">Book a court '+icon('up')+'</a>':''}
  ${action(site,'Official website',new URL(site).hostname.replace(/^www[.]/,''))}
  ${action(route,'Get directions','Google Maps')}
  ${action(contact,'Contact',hint)}
- </div>
- <section class="playedPanel ${played?'stamped':''}" aria-label="Tennis passport">
+ </div>`
+ return (journal?courtLinks(site,contact,route,booking):actions)+`<section class="playedPanel ${played?'stamped':''}" aria-label="Tennis passport">
  <div class="passportCopy">
  <div class="label">Tennis passport</div>
  <h3 aria-live="polite">${played?'Court added':travelEdition?'Visited this court?':'Played here?'}</h3>

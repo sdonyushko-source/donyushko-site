@@ -32,12 +32,12 @@ nav a{opacity:.78}
 .aman .wrap{padding-block:clamp(44px,6vw,115px)}
 .aman .court-cover:not(.lockedCover)>div:nth-last-child(2){text-align:center}
 .aman .court-cover .label{justify-content:center}
-.riviera{--radius-pill:24px;--radius-card:0px}
+.riviera{--radius-card:8px;--radius-pill:var(--radius-card);--radius-small:var(--radius-card)}
 .riviera .brand{text-transform:uppercase;letter-spacing:.045em;font-size:clamp(16px,1.5vw,25px)}
 .riviera .hero{align-items:flex-start;padding-top:max(112px,20svh)}
 .riviera .hero h1{font-size:min(10.3vw,10svh,112px);letter-spacing:-.035em;line-height:.98}
 .riviera .hero:after{background:linear-gradient(#181e16a6,#191f1475 43%,#191e1011 73%,#171c1380)}
-.riviera .hero .cta{border-width:1px;border-radius:30px;padding:0 22px;font-size:12px;letter-spacing:.09em}
+.riviera .hero .cta{border-width:1px;border-radius:var(--radius-pill);padding:0 22px;font-size:12px;letter-spacing:.09em}
 .riviera .selectedCourts,.riviera .worldHome,.riviera .guideGate{background:var(--sage);color:white}
 .riviera .selectedCourts .text,.riviera .worldHome .text{color:inherit}
 .riviera .selectedCourts .free{color:var(--ink);background:var(--paper)}

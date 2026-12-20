@@ -43,3 +43,6 @@ header{color:var(--paper)}
 .edition b{font:var(--weight-title,400) clamp(30px,3.8vw,72px)/1.1 var(--title);text-transform:var(--case,none)}
 .edition small{letter-spacing:.05em}
 @media(max-width:820px){h1{font-size:min(11vw,6.7svh)}.edition b{font-size:8vw}.edition small{font-size:9px}}
+.compare{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+.compare a{display:flex;padding:10px 8px;border:1px solid #65785a66;font:500 clamp(11px,2.85vw,14px) DM,sans-serif}
+.compare a:hover{color:white;background:var(--sage)}

@@ -23,6 +23,7 @@ const collections=[
 ]
 const icons={profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',ball:'<circle cx="12" cy="12" r="10"/><path d="M4 6q12 4 14-2M6 20q0-9 14-2"/>',arrow:'<path d="M3 12h18m-8-8 8 8-8 8"/>',up:'<path d="M5 19 19 5M5 5h14v14"/>',heart:'<path d="M12 21 3.8 13A5.7 5.7 0 0 1 12 5a5.7 5.7 0 0 1 8.2 8Z"/>',map:'<path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/>',discover:'<circle cx="12" cy="12" r="10"/><path d="m16 7-2 7-6 3 2-7Z"/>',passport:'<rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="4"/><path d="M8 10h8m-7 7h6"/>',pin:'<path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/>',close:'<path d="M5 5l14 14M19 5 5 19"/>'}
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>'
+const journal=document.documentElement.classList.contains('riviera')
 const travelEdition=document.documentElement.matches('.aman,.riviera,.modern')
 const logo='<a class="brand" href="#discover"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><path d="M3 14Q23 19 26 3M14 37Q17 21 37 26"/></svg>The Tennis Map</a>'
 const signedIn=()=>localStorage.rivieraSession!=='guest'
@@ -141,17 +142,22 @@ function selectedCourts(expanded=false){
  <div><h3>Premium <span>${premium.length}</span></h3>${grid(premium.slice(0,2))}</div>
  </div>`}</section>`
 }
-function home(ids){return `<section class="hero"><img class="bg slide${slide}" src="${photos[slide]}.jpg" alt=""><div class="copy"><a class="label worldLink" href="#map"><i></i>${travelEdition?'Europe · The first collection':'Europe live · 5 regions coming soon'}</a>
+function home(ids){
+ const layout=journal?document.documentElement.dataset.layout:''
+ const pass=layout&&!state.paid
+ return `<section class="hero"><img class="bg slide${slide}" src="${photos[slide]}.jpg" alt=""><div class="copy"><a class="label worldLink" href="#map"><i></i>${travelEdition?'Europe · The first collection':'Europe live · 5 regions coming soon'}</a>
 <h1>${travelEdition?'<strong>The world</strong> <strong>is your court</strong>':'<strong>The world</strong> <strong>is your</strong> <strong>court<span>.</span></strong>'}</h1>
-<button class="cta" onclick="document.getElementById('explore').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">Explore courts ${icon('arrow')}</button></div>
+${pass&&layout==='1'?unlock():''}
+ <button class="cta exploreAction" onclick="document.getElementById('explore').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})">Explore courts ${icon('arrow')}</button>${pass&&layout==='3'?unlock():''}</div>
 ${slideFooter(slide,photos.length,(slide&&!canView(photos[slide])?'French Riviera':places[slide]),slide?'#court/'+photos[slide]:'#collection/1')}</section>
+${pass&&layout==='2'?europeBlock():''}
 ${selectedCourts()}
 <section class="wrap" id="explore">
  <div class="row"><h2>Explore courts</h2>
  <div class="viewMode" role="group" aria-label="Court view">${['Grid','Map'].map((name,k)=>`<button aria-pressed="${homeMap===!!k}" onclick="switchMode(${!!k})">${name}</button>`).join('')}</div></div>
  ${filters()}<div class="results">${resultList(ids,homeMap,true)}</div>
 </section>
-${europeBlock()}
+${pass&&layout==='2'?'':europeBlock()}
 <div class="wrap worldHome">${regionPicker(true)}</div>
 <section class="wrap">${row('<h2>Collections</h2>','<a class="text" href="#collections">View all '+icon('arrow')+'</a>')}${grid([0,1,2,3],true)}</section>`}
 const regionBack='<a class="back" href="#map">'+icon('arrow')+' All regions</a>'
@@ -185,7 +191,7 @@ function detail(i){
  <div><div class="label">${badge(i)} ${surface} · Outdoor</div><h1>${name}</h1></div>
  ${slideFooter(frame,guides[i].count,city,'#map/'+i,countryOf(i))}
  </section><section class="wrap court-info"><div><small class="note">${isFree(i)?'Free guide':state.paid?'Guide unlocked':'Premium guide'} · Court hire is separate</small><p>${story}</p><div class="tags">${[...surfacesOf(i),"Outdoor",...guides[i].tags].map(t=>"<span>"+t+"</span>").join("")}</div>
- <hr><h3>Plan your visit</h3>${visit(i)}</div>${preview(i)}</section>${nearby(i)}`
+ ${journal?chronicle(slug)+'</div>'+preview(i)+visit(i):'<hr><h3>Plan your visit</h3>'+visit(i)+'</div>'+preview(i)}</section>${nearby(i)}`
 }
 const empty='<p>No courts saved yet.</p><a class="cta" href="#courts" onclick="resetMapChoices()">Explore courts '+icon('arrow')+'</a>'
 function render(){
@@ -198,7 +204,7 @@ function render(){
   location.replace('#court/'+i)
   return
  }
- $('header').innerHTML=logo+'<div>'+nav+'</div>'+(p==='profile'&&signedIn()?'<button class="pill" onclick="settings()">Settings</button>':state.paid?'<a class="cta" href="#profile">My pass</a>':unlock())
+ $('header').innerHTML=logo+'<div>'+nav+'</div>'+(journal&&p==='discover'&&!state.paid?'':(p==='profile'&&signedIn()?'<button class="pill" onclick="settings()">Settings</button>':state.paid?'<a class="cta" href="#profile">My pass</a>':unlock()))
  $('nav').innerHTML=nav
  const ids=all.filter(matches)
  let html
