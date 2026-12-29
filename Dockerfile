@@ -13,7 +13,7 @@ COPY dist/ /var/www/html/
 
 # Hidden client preview (M-One redesign): reachable only by direct link, not linked from the portfolio.
 # Built separately from the moneteam-redesign Astro project; kept outside dist/ because `gulp build` wipes dist/.
-COPY moneteam/ /var/www/html/moneteam/
+# Retired preview; source retained, excluded from deployment: COPY moneteam/ /var/www/html/moneteam/
 
 # Hidden sales demo (Implant52 dental clinic redesign): reachable only by direct link, not linked from the portfolio.
 # Built separately from the implant52 Astro project (npx astro build, then copy dist/ here).
@@ -41,7 +41,7 @@ COPY hilife/ /var/www/html/hilife/
 
 # Hidden client preview (Hi,Life offline studio in Tallinn): direct link only, noindex, no password.
 # Built separately from the hilife-studio Astro project (npm run build, then copy dist/ here).
-COPY hilife-studio/ /var/www/html/hilife-studio/
+# Retired preview; source retained, excluded from deployment: COPY hilife-studio/ /var/www/html/hilife-studio/
 
 # Hidden pitch demo (S&O IP home page prototypes: v1, v2): direct link only, noindex, no password.
 # Static pages from the "S&O IP/demo" folder.
@@ -49,11 +49,11 @@ COPY so-ip/ /var/www/html/so-ip/
 
 # Hidden client preview (artist Vera Sudzilouskaya, portfolio site): direct link only, noindex, no password.
 # Built separately from the vera-site Astro project (npm run build with base /vera, then copy dist/ here).
-COPY vera/ /var/www/html/vera/
+# Retired preview; source retained, excluded from deployment: COPY vera/ /var/www/html/vera/
 
 # Hidden client preview (ReadySet landing for parents, design for approval): direct link only, noindex, no password.
 # Built separately from the readyset/site Astro project (npm run build with base /readyset, then copy dist/ here without v2/).
-COPY readyset/ /var/www/html/readyset/
+# Retired preview; source retained, excluded from deployment: COPY readyset/ /var/www/html/readyset/
 
 # Private job list for Dasha (noindex): reachable only by direct link, not linked from the portfolio.
 COPY jobsfordasha/ /var/www/html/jobsfordasha/
@@ -62,6 +62,6 @@ COPY jobsfordasha/ /var/www/html/jobsfordasha/
 COPY crypto/ /var/www/html/crypto/
 
 # Tennis Map prototype, accessible by direct link only.
-COPY tennis/ /var/www/html/tennis/
+# Retired preview; source retained, excluded from deployment: COPY tennis/ /var/www/html/tennis/
 
 EXPOSE 80
